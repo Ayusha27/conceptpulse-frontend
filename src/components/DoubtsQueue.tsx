@@ -2,7 +2,7 @@ import React from 'react';
 import { usePulse } from '../context/PulseContext';
 
 export const DoubtsQueue: React.FC = () => {
-  const { state, upvoteDoubt, resolveDoubt } = usePulse();
+  const { state, role, upvoteDoubt, resolveDoubt } = usePulse();
   if (!state) return null;
 
   const { doubts } = state;
@@ -51,7 +51,7 @@ export const DoubtsQueue: React.FC = () => {
                   ▲ {doubt.upvotes}
                 </button>
 
-                {!doubt.resolved && (
+                {!doubt.resolved && role !== 'student' && (
                   <button
                     data-testid={`resolve-btn-${doubt.id}`}
                     type="button"
