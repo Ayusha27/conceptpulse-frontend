@@ -2,38 +2,55 @@ import React from 'react';
 import { usePulse } from '../context/PulseContext';
 
 export const ComprehensionMeter: React.FC = () => {
-  const { state, resetPulse } = usePulse();
+  const { state, resetPulse, role } = usePulse();
   if (!state) return null;
 
   const { topic } = state;
+  const isStudent = role === 'student';
 
   return (
     <div data-testid="comprehension-overview-wrapper">
       {topic.alert && (
-        <div
-          data-testid="threshold-alert-banner"
-          role="alert"
-          aria-live="assertive"
-          className="mb-6 rounded-2xl p-5 border-2 border-zinc-900 dark:border-white bg-gradient-to-r from-black via-zinc-800 to-zinc-700 dark:from-white dark:via-zinc-200 dark:to-zinc-300 text-white dark:text-black flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg"
-        >
-          <div data-testid="threshold-alert-text">
-            <p className="text-sm font-extrabold uppercase tracking-wide">
-              Pause & Re-Explain Alert ({topic.confusion_percent}% Confused)
+        isStudent ? (
+          <div
+            data-testid="student-alert-banner"
+            role="status"
+            aria-live="polite"
+            className="mb-6 rounded-2xl p-4 border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100"
+          >
+            <p className="text-xs font-extrabold uppercase tracking-wide">
+              Instructor Notified ({topic.confusion_percent}% Confused)
             </p>
-            <p className="text-xs opacity-85 mt-0.5">
-              Classroom confusion crossed the 25% threshold on “{topic.title}”.
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+              Over 25% of the class requested a pause on “{topic.title}”. Hang tight for a quick recap!
             </p>
           </div>
-          <button
-            data-testid="alert-acknowledge-btn"
-            type="button"
-            onClick={resetPulse}
-            aria-label="Acknowledge confusion alert and reset meter"
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-white text-black dark:bg-black dark:text-white hover:opacity-90 transition focus:outline-none focus:ring-2 focus:ring-zinc-500"
+        ) : (
+          <div
+            data-testid="threshold-alert-banner"
+            role="alert"
+            aria-live="assertive"
+            className="mb-6 rounded-2xl p-5 border-2 border-zinc-900 dark:border-white bg-gradient-to-r from-black via-zinc-800 to-zinc-700 dark:from-white dark:via-zinc-200 dark:to-zinc-300 text-white dark:text-black flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg"
           >
-            Acknowledge & Reset
-          </button>
-        </div>
+            <div data-testid="threshold-alert-text">
+              <p className="text-sm font-extrabold uppercase tracking-wide">
+                Pause &amp; Re-Explain Alert ({topic.confusion_percent}% Confused)
+              </p>
+              <p className="text-xs opacity-85 mt-0.5">
+                Classroom confusion crossed the 25% threshold on “{topic.title}”.
+              </p>
+            </div>
+            <button
+              data-testid="alert-acknowledge-btn"
+              type="button"
+              onClick={resetPulse}
+              aria-label="Acknowledge confusion alert and reset meter"
+              className="px-4 py-2 rounded-xl text-xs font-bold bg-white text-black dark:bg-black dark:text-white hover:opacity-90 transition focus:outline-none focus:ring-2 focus:ring-zinc-500"
+            >
+              Acknowledge &amp; Reset
+            </button>
+          </div>
+        )
       )}
 
       <section
