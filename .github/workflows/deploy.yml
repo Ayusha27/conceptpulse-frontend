@@ -16,7 +16,8 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            cd /opt/conceptpulse/conceptpulse-frontend || cd ~/conceptpulse-frontend
+            set -e
+            cd ~/conceptpulse/conceptpulse-frontend
             git pull origin main
             cd ../conceptpulse-infra
             sudo docker compose up -d --build frontend
