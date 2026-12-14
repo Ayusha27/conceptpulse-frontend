@@ -11,6 +11,9 @@ export const Header: React.FC = () => {
     { id: 'student', label: 'Student' },
   ];
 
+  const isStudentLink =
+    new URLSearchParams(window.location.search).get('role') === 'student';
+
   return (
     <header
       data-testid="top-header"
@@ -39,35 +42,37 @@ export const Header: React.FC = () => {
       </div>
 
       <div data-testid="header-actions" className="flex flex-wrap items-center gap-3">
-        <div
-          data-testid="role-tablist"
-          role="tablist"
-          aria-label="Select dashboard perspective"
-          className="inline-flex rounded-xl p-1 bg-zinc-200/90 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800"
-        >
-          {tabs.map((tab) => {
-            const isSelected = role === tab.id;
-            return (
-              <button
-                key={tab.id}
-                data-testid={`role-tab-${tab.id}`}
-                role="tab"
-                type="button"
-                aria-selected={isSelected}
-                aria-label={`Switch to ${tab.label}`}
-                tabIndex={0}
-                onClick={() => setRole(tab.id)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-zinc-500 ${
-                  isSelected
-                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-sm'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        {!isStudentLink && (
+          <div
+            data-testid="role-tablist"
+            role="tablist"
+            aria-label="Select dashboard perspective"
+            className="inline-flex rounded-xl p-1 bg-zinc-200/90 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800"
+          >
+            {tabs.map((tab) => {
+              const isSelected = role === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  data-testid={`role-tab-${tab.id}`}
+                  role="tab"
+                  type="button"
+                  aria-selected={isSelected}
+                  aria-label={`Switch to ${tab.label}`}
+                  tabIndex={0}
+                  onClick={() => setRole(tab.id)}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-zinc-500 ${
+                    isSelected
+                      ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-sm'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <button
           data-testid="theme-toggle-btn"
