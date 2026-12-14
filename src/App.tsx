@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { PulseProvider, usePulse } from './context/PulseContext';
 import { Header } from './components/Header';
 import { ComprehensionMeter } from './components/ComprehensionMeter';
@@ -7,7 +7,18 @@ import { StudentPanel } from './components/StudentPanel';
 import { DoubtsQueue } from './components/DoubtsQueue';
 
 const MainLayout: React.FC = () => {
-  const { role, loading, error } = usePulse();
+  const { role, setRole, loading, error } = usePulse();
+
+  const isStudentLink =
+    new URLSearchParams(window.location.search).get('role') === 'student';
+
+  useEffect(() => {
+    if (isStudentLink && role !== 'student' && setRole) {
+      setRole('student');
+    }
+  }, [isStudentLink, role, setRole]);
+
+  const effectiveRole = isStudentLink ? 'student' : role;
 
   return (
     <div
@@ -33,10 +44,14 @@ const MainLayout: React.FC = () => {
 
           <div
             data-testid="role-panels-grid"
-            className={`grid gap-6 ${role === 'both' ? 'md:grid-cols-2' : 'grid-cols-1'}`}
+            className={`grid gap-6 ${effectiveRole === 'both' ? 'md:grid-cols-2' : 'grid-cols-1'}`}
           >
-            {(role === 'both' || role === 'instructor') && <InstructorPanel />}
-            {(role === 'both' || role === 'student') && <StudentPanel />}
+            {!isStudentLink && (effectiveRole === 'both' || effectiveRole === 'instructor') && (
+              <InstructorPanel />
+            )}
+            {(isStudentLink || effectiveRole === 'both' || effectiveRole === 'student') && (
+              <StudentPanel />
+            )}
           </div>
 
           <DoubtsQueue />
