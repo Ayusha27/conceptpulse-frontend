@@ -1,3 +1,22 @@
+# conceptpulse-frontend
+Accessible, monochrome-themed React + TypeScript frontend for ConceptPulse, a real-time classroom comprehension radar built with Tailwind CSS, Context API, and Nginx reverse proxy.
+
+
+## Live Demo & Monitoring URLs
+* **Main Application (Split View / Instructor / Student):** http://13.126.237.55
+* **Dedicated Student View (Role-Locked):** http://13.126.237.55/?role=student
+* **Prometheus Targets:** http://13.126.237.55:9090/targets
+* **Grafana Dashboards:** http://13.126.237.55:3000
+
+## Project Repositories
+* **Frontend (React + TypeScript + Nginx):** https://github.com/Ayusha27/conceptpulse-frontend
+* **Backend (FastAPI + Redis + PostgreSQL):** https://github.com/Ayusha27/conceptpulse-backend
+* **Infrastructure (Terraform + Docker Compose + K8s):** https://github.com/Ayusha27/conceptpulse-infra
+
+## Connect With Me
+* **GitHub:** https://github.com/Ayusha27
+  
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
@@ -44,20 +63,3 @@ You don’t have to ever use `eject`. The curated feature set is suitable for sm
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
 To learn React, check out the [React documentation](https://reactjs.org/).
-
-
-## Live Demo & Monitoring URLs
-* **Main Application (Split View / Instructor / Student):** http://13.126.237.55
-* **Dedicated Student View (Role-Locked):** http://13.126.237.55/?role=student
-* **Prometheus Targets:** http://13.126.237.55:9090/targets
-* **Grafana Dashboards:** http://13.126.237.55:3000
-
-## Project Repositories
-* **Frontend (React + TypeScript + Nginx):** https://github.com/Ayusha27/conceptpulse-frontend
-* **Backend (FastAPI + Redis + PostgreSQL):** https://github.com/Ayusha27/conceptpulse-backend
-* **Infrastructure (Terraform + Docker Compose + K8s):** https://github.com/Ayusha27/conceptpulse-infra
-
-## Connect With Me
-* **GitHub:** https://github.com/Ayusha27
-
-
